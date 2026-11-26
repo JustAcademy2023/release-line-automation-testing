@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Release Line | Role of Automation Testing in Modern Software Development</title>
+<meta name="description" content="An interactive look at software testing automation: run a release line, size the savings, explore tools and keep learning.">
+<style>
+:root{--g:#43b02a;--gd:#2a7a1a;--ink:#10231a;--mint:#eaf7e4;--lime:#c6f08f;--red:#e5484d;--amber:#f5b83d;--card:#ffffff;--bg:#f6fbf3;--line:#d5e8cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(16,35,26,.94);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.gear{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--g) 0 25%,var(--lime) 0 50%,var(--g) 0 75%,var(--lime) 0);display:grid;place-items:center;animation:spin 8s linear infinite}
+.gear::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav a{margin-left:20px;font-size:.92rem;opacity:.85}
+nav a:hover{opacity:1;color:var(--lime)}
+.btn{display:inline-block;background:var(--g);color:#fff;padding:12px 22px;border-radius:40px;font-weight:700;border:0;cursor:pointer;font-size:1rem;box-shadow:0 6px 0 var(--gd);transition:.15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--gd)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.hero{background:radial-gradient(circle at 80% 10%,#2c5d1f 0,var(--ink) 60%);color:#fff;padding:80px 0 120px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;max-width:760px}
+.hero h1 span{color:var(--lime)}
+.hero p{max-width:620px;margin:20px 0 30px;font-size:1.1rem;opacity:.9}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+.belt{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#183324 0 28px,#1f4630 28px 56px);animation:belt 1.2s linear infinite}
+@keyframes belt{to{background-position:56px 0}}
+section{padding:72px 0}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:10px}
+.sub{max-width:660px;color:#4b6455;margin-bottom:30px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 0 var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700}
+.sw input{display:none}
+.sw .t{width:56px;height:30px;border-radius:30px;background:#c9d6c4;position:relative;transition:.2s}
+.sw .t::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+.t{background:var(--g)}
+.sw input:checked+.t::after{left:30px}
+#track{position:relative;height:130px;background:var(--mint);border-radius:16px;border:2px dashed var(--g);overflow:hidden}
+#track::before{content:"";position:absolute;left:0;right:0;top:78px;height:10px;background:repeating-linear-gradient(90deg,#9ad083 0 14px,#b8e3a4 14px 28px)}
+.gate{position:absolute;top:8px;bottom:8px;width:4px;background:var(--gd);border-radius:4px}
+.gate b{position:absolute;top:-2px;left:8px;font-size:.7rem;white-space:nowrap;background:var(--gd);color:#fff;padding:2px 8px;border-radius:10px}
+.box{position:absolute;top:50px;width:38px;height:38px;border-radius:9px;background:var(--g);border:3px solid var(--gd);left:0;transition:transform .5s,opacity .5s,background .2s}
+.box.bug{background:var(--red);border-color:#9e2a2e}
+.box.rej{transform:translateY(46px) rotate(40deg);opacity:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.stat{background:var(--mint);border-radius:16px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:2rem}
+.stat.bad strong{color:var(--red)}
+.stat.good strong{color:var(--gd)}
+.note{font-size:.9rem;color:#4b6455;margin-top:14px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=range]{width:100%;accent-color:var(--g)}
+.bar{height:34px;border-radius:10px;margin:8px 0 2px;display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:700;min-width:70px;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{border:2px solid var(--g);background:#fff;color:var(--gd);padding:8px 16px;border-radius:30px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.tool{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;transition:.2s}
+.tool:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--g)}
+.tool small{display:inline-block;background:var(--lime);color:var(--ink);padding:2px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#b7ccbd}
+.lc{display:block;background:#173023;border:2px solid #2b4d3a;border-radius:20px;padding:22px;transition:.2s;height:100%}
+.lc:hover{background:var(--g);border-color:var(--lime);transform:translateY(-6px)}
+.lc em{font-style:normal;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--lime)}
+.lc:hover em{color:#fff}
+.lc h3{margin:6px 0 4px;font-size:1.1rem}
+.lc span{font-size:.9rem;opacity:.85}
+h3.gh{margin:34px 0 14px;color:var(--lime)}
+footer{background:#08130d;color:#b7ccbd;padding:40px 0;text-align:center;font-size:.92rem}
+footer a{color:var(--lime);margin:0 8px}
+@media(max-width:720px){nav a{display:none}.hero{padding:56px 0 90px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="gear"></span>THE RELEASE LINE</a>
+<nav><a href="#line">Run the line</a><a href="#calc">Savings</a><a href="#tools">Tools</a><a href="#learn">Keep learning</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Software ships fast. <span>Quality has to keep up.</span></h1>
+<p>Welcome to a tiny factory floor where every build faces gates before it reaches a customer. Switch automation on and off, size the hours it saves and meet the tools behind modern software testing.</p>
+<div class="cta"><a class="btn" href="#line">Run the line</a><a class="btn alt" href="https://www.justacademy.co/blog-detail/role-of-automation-testing-in-modern-software-development" target="_blank" rel="noopener">Read the full story</a></div>
+</div><div class="belt"></div></div>
+
+<section id="line"><div class="wrap">
+<h2>Ship ten builds. Watch what escapes.</h2>
+<p class="sub">Each box is a build. Red boxes carry a hidden bug. Gates represent unit, API and UI checks. Flip the switch and compare.</p>
+<div class="panel">
+<div class="ctrl">
+<label class="sw"><input type="checkbox" id="auto" checked><span class="t"></span><span id="autoL">Automation ON</span></label>
+<button class="btn" id="ship">Ship 10 builds</button>
+</div>
+<div id="track">
+<div class="gate" style="left:30%"><b>Unit</b></div>
+<div class="gate" style="left:55%"><b>API</b></div>
+<div class="gate" style="left:78%"><b>UI</b></div>
+</div>
+<div class="stats">
+<div class="stat good"><strong id="sShip">0</strong>clean builds shipped</div>
+<div class="stat good"><strong id="sCatch">0</strong>bugs caught at gates</div>
+<div class="stat bad"><strong id="sEsc">0</strong>bugs reached customers</div>
+</div>
+<p class="note">A playful simulation with illustrative odds: automation catches most bugs at the gates, while hurried manual checks miss more. Real results depend on your team, product and test design.</p>
+</div></div></section>
+
+<section id="calc" style="background:#fff"><div class="wrap">
+<h2>The regression arithmetic</h2>
+<p class="sub">Drag the sliders to see why repetitive checks eventually outgrow the hours in a sprint.</p>
+<div class="panel calc">
+<div>
+<label>Regression scenarios: <b id="v1">400</b></label><input type="range" id="r1" min="50" max="1500" step="50" value="400">
+<label>Releases per month: <b id="v2">4</b></label><input type="range" id="r2" min="1" max="30" value="4">
+<label>Manual minutes per scenario: <b id="v3">3</b></label><input type="range" id="r3" min="1" max="10" value="3">
+<p class="note">Assumption: an automated scenario runs in about 6 seconds, in parallel pipelines. Change the numbers to match your reality.</p>
+</div>
+<div>
+<p><b>Manual effort per month</b></p>
+<div class="bar" id="bM" style="background:var(--red)"></div>
+<p style="margin-top:16px"><b>Automated run time per month</b></p>
+<div class="bar" id="bA" style="background:var(--g)"></div>
+<p class="note" id="calcNote"></p>
+</div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<h2>The tool shelf</h2>
+<p class="sub">Pick a shelf. Most tools solve the same few problems: locate, act, wait and report.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="toolGrid"></div>
+</div></section>
+
+<section id="learn" class="dark"><div class="wrap">
+<h2>Keep learning, one step at a time</h2>
+<p class="sub">Live interactive, instructor led and mentor led sessions help when you want guidance. Every card below opens in a new tab.</p>
+<h3 class="gh">Courses and bootcamp for Hyderabad learners</h3>
+<div class="grid">
+<a class="lc" href="https://www.justacademy.co/course-detail/hyderabad/selenium-training-in-hyderabad" target="_blank" rel="noopener"><em>Course</em><h3>Selenium Training in Hyderabad</h3><span>Browser automation, frameworks and real projects.</span></a>
+<a class="lc" href="https://www.justacademy.co/course-detail/hyderabad/python-training-in-hyderabad" target="_blank" rel="noopener"><em>Course</em><h3>Python Training in Hyderabad</h3><span>A readable language for scripts and automation.</span></a>
+<a class="lc" href="https://www.justacademy.co/course-detail/hyderabad/javascript-training-in-hyderabad" target="_blank" rel="noopener"><em>Course</em><h3>JavaScript Training in Hyderabad</h3><span>Understand the browser and Cypress style tests.</span></a>
+<a class="lc" href="https://www.justacademy.co/job-bootcamp-detail/hyderabad/mern-stack-developer-bootcamp-in-hyderabad-full-stack-web-development-training-with-placement" target="_blank" rel="noopener"><em>Bootcamp</em><h3>MERN Stack Developer Bootcamp</h3><span>See how full applications come together, with placement support.</span></a>
+</div>
+<h3 class="gh">Blogs worth a read</h3>
+<div class="grid">
+<a class="lc" href="https://www.justacademy.co/blog-detail/role-of-automation-testing-in-modern-software-development" target="_blank" rel="noopener"><em>Blog</em><h3>Role of Automation Testing in Modern Software Development</h3><span>The big picture behind this page.</span></a>
+<a class="lc" href="https://www.justacademy.co/blog-detail/selenium-webdriver-features-that-make-automation-testing-easier" target="_blank" rel="noopener"><em>Blog</em><h3>Selenium WebDriver Features That Make Automation Testing Easier</h3><span>Locators, waits and more.</span></a>
+<a class="lc" href="https://www.justacademy.co/blog-detail/selenium-automation-testing-framework-complete-beginner-guide" target="_blank" rel="noopener"><em>Blog</em><h3>Selenium Automation Testing Framework: Beginner Guide</h3><span>Layers that keep scripts readable.</span></a>
+<a class="lc" href="https://www.justacademy.co/blog-detail/selenium-automation-testing-roadmap-2026-skills-required-for-qa-jobs" target="_blank" rel="noopener"><em>Blog</em><h3>Selenium Automation Testing Roadmap 2026</h3><span>Skills QA jobs ask for.</span></a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>The Release Line, an educational page on the role of automation testing in modern software development.</p>
+<p style="margin-top:10px"><a href="https://www.justacademy.co/register-for-course-demo" target="_blank" rel="noopener">Free demo</a><a href="https://www.justacademy.co/course-detail/hyderabad/selenium-training-in-hyderabad" target="_blank" rel="noopener">Selenium course</a><a href="https://www.justacademy.co/blog-detail/role-of-automation-testing-in-modern-software-development" target="_blank" rel="noopener">Main blog</a><a href="#top">Back to top</a></p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const auto=$('auto');
+auto.onchange=()=>$('autoL').textContent='Automation '+(auto.checked?'ON':'OFF');
+let stats,busy=false;
+function render(){$('sShip').textContent=stats.ship;$('sCatch').textContent=stats.catch;$('sEsc').textContent=stats.esc}
+$('ship').onclick=()=>{
+  if(busy)return;busy=true;stats={ship:0,catch:0,esc:0};render();
+  const track=$('track');track.querySelectorAll('.box').forEach(b=>b.remove());
+  const T=3200,gates=[.30,.55,.78];
+  for(let i=0;i<10;i++)setTimeout(()=>{
+    const bug=Math.random()<.4,caught=bug&&Math.random()<(auto.checked?.92:.45);
+    const el=document.createElement('div');el.className='box'+(bug?' bug':'');el.style.top=(30+Math.random()*30)+'px';
+    track.appendChild(el);void el.offsetWidth;
+    el.style.transition='left '+T+'ms linear, transform .5s, opacity .5s, background .2s';
+    el.style.left='calc(100% - 40px)';
+    if(caught){const g=gates[Math.floor(Math.random()*3)];
+      setTimeout(()=>{el.style.left=el.offsetLeft+'px';el.style.transition='transform .5s, opacity .5s';el.classList.add('rej');stats.catch++;render()},T*g)}
+    else setTimeout(()=>{bug?stats.esc++:stats.ship++;render()},T);
+    if(i==9)setTimeout(()=>busy=false,T+300);
+  },i*650);
+};
+function calc(){
+  const s=+$('r1').value,r=+$('r2').value,m=+$('r3').value;
+  $('v1').textContent=s;$('v2').textContent=r;$('v3').textContent=m;
+  const manual=s*r*m/60,auto_=s*r*0.1/60;
+  $('bM').style.width=Math.max(18,Math.min(100,manual/Math.max(manual,1)*100))+'%';
+  $('bA').style.width=Math.max(10,auto_/manual*100)+'%';
+  $('bM').textContent=manual.toFixed(1)+' hours';$('bA').textContent=auto_.toFixed(1)+' hours';
+  $('calcNote').textContent='That is roughly '+(manual/8).toFixed(1)+' working days of repeated clicking each month, versus a coffee break per release when the pipeline does it.';
+}
+['r1','r2','r3'].forEach(i=>$(i).oninput=calc);calc();
+const tools=[
+['Selenium','Web','Open source browser automation across languages and browsers.'],
+['Cypress','Web','Fast, readable tests that run close to a JavaScript front end.'],
+['Appium','Mobile','Extends WebDriver ideas to Android and iOS apps.'],
+['SoapUI','API','A long standing name for checking web services without screens.'],
+['TestComplete','Enterprise','SmartBear platform for desktop, web and mobile checks.'],
+['Katalon Studio','Enterprise','Codeless and scripted modes in one friendly workspace.'],
+['Tosca','Enterprise','Model based testing popular with large packaged applications.'],
+['Worksoft Certify','Enterprise','Business process testing for enterprise suites.'],
+['Test case management','Beyond','Organise cases, runs and traceability in one place.'],
+['Performance testing','Beyond','Simulate crowds to find the bottleneck before launch day.'],
+['Cross browser grids','Beyond','Run the same checks across many browsers in parallel.'],
+['Accessibility scanners','Beyond','Flag contrast, labels and keyboard issues early.']
+];
+const cats=['All','Web','Mobile','API','Enterprise','Beyond'];let cur='All';
+function drawTools(){
+  $('chips').innerHTML=cats.map(c=>'<button class="chip'+(c==cur?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('');
+  $('toolGrid').innerHTML=tools.filter(t=>cur=='All'||t[1]==cur).map(t=>'<div class="tool"><small>'+t[1]+'</small><h3>'+t[0]+'</h3><p>'+t[2]+'</p></div>').join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cur=b.dataset.c;drawTools()});
+}
+drawTools();
+</script>
+</body>
+</html>
